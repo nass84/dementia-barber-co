@@ -19,10 +19,19 @@ accents, Playfair Display + Inter).
 
 ## The enquiry form
 
-The form opens the visitor's own email app with a ready-written message to
-`dementiabarberco@outlook.com` (change `ENQUIRY_EMAIL` in `app.js`). Nothing to set
-up, but it relies on the visitor having a mail app. If that turns out to lose
-enquiries, swap in a form service such as Formspree and POST to it instead.
+The form sends enquiries to `dementiabarberco@outlook.com` through
+[Web3Forms](https://web3forms.com). The access key is the hidden `access_key`
+field in the form in `index.html`. It is safe to have in public code: it can only
+send to that inbox.
+
+- `app.js` posts the form in the background, shows "Sending..." on the button,
+  then the thank-you note. If sending fails, it shows an error with Chris's phone
+  number.
+- A hidden `botcheck` checkbox acts as a spam trap.
+- To send enquiries to a different inbox, create a new access key at
+  web3forms.com for that address and replace the `access_key` value.
+- The first enquiry may land in junk. Mark it "Not junk" so later ones reach the
+  inbox.
 
 ## Before this goes live
 
@@ -57,5 +66,5 @@ Built for an audience that skews older and is often reading under stress:
 - Skip link, visible gold focus rings, 48px minimum tap targets
 - Enquiry type is a set of large radio pills rather than a dropdown
 - Works with JavaScript off: anchors scroll natively, the nav stays visible, the
-  form falls back to a plain `mailto:` submit
+  form still posts straight to Web3Forms
 - Motion respects `prefers-reduced-motion`; print stylesheet included
