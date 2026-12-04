@@ -136,10 +136,14 @@
 
           <div class="form-done" role="status" hidden>
             <p class="form-done-title">Thank you</p>
-            <p>Your email app should now be open with your message ready to send. Chris will be in touch soon.</p>
+            <p>Your enquiry has been sent. Chris will be in touch soon.</p>
           </div>
 
-          <form class="enquiry" action="mailto:dementiabarberco@outlook.com" method="post" enctype="text/plain">
+          <form class="enquiry" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="5ca8b68a-b9fe-4797-8415-28391fe1c635">
+            <input type="hidden" name="subject" value="New enquiry from the Dementia Barber Co. website">
+            <input type="hidden" name="from_name" value="Dementia Barber Co. website">
+            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="form-row">
               <label class="field">Name<input name="name" type="text" required autocomplete="name"></label>
               <label class="field">Phone<input name="phone" type="tel" autocomplete="tel"></label>
@@ -158,6 +162,7 @@
               <button type="submit" class="btn">Send enquiry</button>
               <p>Or call <a href="tel:07403057708">07403 057708</a></p>
             </div>
+            <p class="form-error" role="alert" hidden>Sorry, your enquiry didn't send. Please try again, or call Chris on <a href="tel:07403057708">07403 057708</a>.</p>
           </form>
         </div>
       </section>
